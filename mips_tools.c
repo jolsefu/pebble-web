@@ -45,23 +45,23 @@
  * Compile with -DMIPS_OFFICIAL_ENCODING to use the official MIPS64 values
  * instead (e.g. daddiu r1,r0,#10 -> 6401000A, sd -> FC01xxxx).
  */
-#ifdef MIPS_OFFICIAL_ENCODING
-  #define MIPS_OPC_DADDIU 0x19
-  #define MIPS_OPC_LD     0x37
-  #define MIPS_OPC_SD     0x3F
-  #define MIPS_FN_DADDU   0x2D
-  #define MIPS_FN_DSUBU   0x2F
-  #define MIPS_FN_DMULT   0x1C
-  #define MIPS_FN_DDIV    0x1E
-#else
-  #define MIPS_OPC_DADDIU 0x09
-  #define MIPS_OPC_LD     0x3D
-  #define MIPS_OPC_SD     0x3E
-  #define MIPS_FN_DADDU   0x21
-  #define MIPS_FN_DSUBU   0x23
-  #define MIPS_FN_DMULT   0x18
-  #define MIPS_FN_DDIV    0x1A
-#endif
+// #ifdef MIPS_OFFICIAL_ENCODING
+#define MIPS_OPC_DADDIU 0x19
+#define MIPS_OPC_LD     0x37
+#define MIPS_OPC_SD     0x3F
+#define MIPS_FN_DADDU   0x2D
+#define MIPS_FN_DSUBU   0x2F
+#define MIPS_FN_DMULT   0x1C
+#define MIPS_FN_DDIV    0x1E
+// #else
+//   #define MIPS_OPC_DADDIU 0x09
+//   #define MIPS_OPC_LD     0x3D
+//   #define MIPS_OPC_SD     0x3E
+//   #define MIPS_FN_DADDU   0x21
+//   #define MIPS_FN_DSUBU   0x23
+//   #define MIPS_FN_DMULT   0x18
+//   #define MIPS_FN_DDIV    0x1A
+// #endif
 #define MIPS_OPC_LB     0x20
 #define MIPS_OPC_LUI    0x0F
 #define MIPS_OPC_ORI    0x0D
