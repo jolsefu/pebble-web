@@ -177,7 +177,7 @@ static void show_about(void)
 	printf("  cluttered punctuation, Pebble lets newcomers focus on core programming fundamentals—working with variables,\n");
 	printf("  integers, strings, basic math, and printing output. Paired with clear, line-numbered error messages,\n");
 	printf("  it makes learning how code runs approachable and straightforward from day one.\n");
-	printf("[ END OF TUTORIAL ]\n");
+	printf("[ END OF ABOUT ]\n");
 	wait_for_x();
 }
 
@@ -352,7 +352,7 @@ static void print_menu(void)
 {
 	printf("\n");
 	printf("[ THE PEBBLE LANGUAGE ]\n\n");
-	printf("")
+	printf("");
 	printf("Write a Pebble program, run it, and see the MIPS64 code it turns into.\n");
 	printf("New here? Start with the tutorial.\n\n");
 	printf("	[A] About the Language.\n");
