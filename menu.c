@@ -390,6 +390,7 @@ int main(void)
 
 		switch (read_choice())
 		{
+			case 'A': show_about(); break;
 			case 'T': show_tutorial(); break;
 			case 'W': write_program(); break;
 			case 'C': show_compiled(); break;
