@@ -355,7 +355,7 @@ static void print_menu(void)
 	printf("");
 	printf("Write a Pebble program, run it, and see the MIPS64 code it turns into.\n");
 	printf("New here? Start with the tutorial.\n\n");
-	printf("	[A] About the Language.\n");
+	printf("  [A] About the Language.\n");
 	printf("  [T] Learn using a tutorial.\n");
 	printf("  [W] Write a program here, then run it.\n");
 	printf("  [C] Show the compiled result.\n");
@@ -395,7 +395,7 @@ int main(void)
 			case 'C': show_compiled(); break;
 			case 'M': show_mips(); break;
 			case 'B': show_binary_hex(); break;
-			case 'E': printf("\nGoodbye!\n"); return 0;
+			case 'E': printf("\nGoodbye! :(\n"); return 0;
 			default:  printf("\nThat is not an option. Please choose T, W, C, M, B, or E.\n"); break;
 		}
 	}
