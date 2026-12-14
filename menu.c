@@ -128,7 +128,7 @@ static void compile_source(void)
 	yyparse();
 	lex_release_input();
 
-	/* Pass 2: convert each error-free line to MIPS64 (arithmetic only). */
+	/* Pass 2: convert each error-free line to MIPS64 (EduMIPS64 1.4.0 code and data). */
 	line = (char *)malloc(source_len + 1);
 	if (line)
 	{
@@ -172,12 +172,12 @@ static int ensure_compiled(void)
 static void show_about(void)
 {
 	printf("\n[ ABOUT ]\n\n");
-	printf("  Pebble is a simple, beginner-friendly programming language designed for people taking their.\n");
+	printf("  Pebble is a simple, beginner-friendly programming language designed for people taking their\n");
 	printf("  very first steps into coding. Built around clean, line-by-line syntax without heavy boilerplate or\n");
-	printf("  cluttered punctuation, Pebble lets newcomers focus on core programming fundamentals—working with variables,\n");
+	printf("  cluttered punctuation, Pebble lets newcomers focus on core programming fundamentals, working with variables,\n");
 	printf("  integers, strings, basic math, and printing output. Paired with clear, line-numbered error messages,\n");
 	printf("  it makes learning how code runs approachable and straightforward from day one.\n");
-	printf("[ END OF ABOUT ]\n");
+	printf("\n[ END OF ABOUT ]\n");
 	wait_for_x();
 }
 
@@ -200,9 +200,10 @@ static void show_tutorial(void)
 	printf("      print(x)\n\n");
 	printf("  How to run a program\n");
 	printf("      [W] Type the program directly into this window, then run it with [C].\n\n");
-	printf("  The MIPS64 screens [M] and [B] only cover int declarations and assignments.\n");
-	printf("  Strings and print statements are not converted.\n");
-	printf("[ END OF TUTORIAL ]\n");
+	printf("  The MIPS64 screens [M] and [B] convert every declaration, assignment, and print\n");
+	printf("  statement. The code is written for EduMIPS64 1.4.0, so you can paste it there.\n");
+	printf("  Printing a value is done with LD.\n");
+	printf("\n[ END OF TUTORIAL ]\n");
 	wait_for_x();
 }
 
@@ -279,8 +280,8 @@ static void show_compiled(void)
 
 static void print_mips_footer(void)
 {
-	if (mips_instr_count() == 0)
-		printf("  (No arithmetic declarations or assignments to convert.)\n");
+	if (mips_instr_count() == 0 && mips_data_count() == 0)
+		printf("  (Nothing to convert.)\n");
 	if (mips_notes()[0])
 		printf("\n%s", mips_notes());
 	if (error_count > 0)
@@ -290,6 +291,7 @@ static void print_mips_footer(void)
 static void show_mips(void)
 {
 	char text[96];
+	char data[MIPS_MAX_TEXT * 2 + 96];
 	int i;
 
 	if (!ensure_compiled())
@@ -297,11 +299,14 @@ static void show_mips(void)
 
 	printf("\n[ MIPS64 INSTRUCTIONS ]\n\n");
 
-	if (mips_symbol_count() > 0)
+	if (mips_data_count() > 0)
 	{
 		printf("  .data\n");
-		for (i = 0; i < mips_symbol_count(); i++)
-			printf("      %s: .dword\n", mips_symbol_name(i));
+		for (i = 0; i < mips_data_count(); i++)
+		{
+			mips_data_text(i, data, sizeof(data));
+			printf("      %s\n", data);
+		}
 		printf("\n");
 	}
 
